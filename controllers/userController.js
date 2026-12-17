@@ -1,4 +1,4 @@
-const User = require('../models');
+const {User} = require('../models');
 const bcrypt = require('bcrypt');
 const sendEmail = require('../utilis/email.js');
 // const cloudinary = require('../config/cloudinary.js');
@@ -30,6 +30,8 @@ exports.registerUser = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, saltedRounds)
 
         const otp = otp_generator.generate(6, {lowerCaseAlphabets: false, upperCaseAlphabets: false, specialChars: false});
+
+        const otpExpiry = new Date(Date.now() + 5 * 60 * 1000);
 
         const data = {
             firstName,

@@ -42,7 +42,6 @@ module.exports = (sequelize, DataTypes) => {
     },
      otpExpiry: {
         type: DataTypes.DATE,
-        allowNull: true
     },
     isVerified: {
         type: DataTypes.BOOLEAN,

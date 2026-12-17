@@ -26,11 +26,9 @@ module.exports = {
       },
       otp: {
         type: Sequelize.STRING,
-        allowNull: true
       },
        otpExpiry: {
         type: Sequelize.DATE,
-        allowNull: true
     },
       isVerified: {
         type: Sequelize.BOOLEAN,
