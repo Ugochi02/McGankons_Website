@@ -114,7 +114,11 @@ exports.loginUser = async (req, res) => {
 exports.verifyEmail = async (req, res) => {
     try {
         const { email, otp } = req.body;
-        const user = await User.findOne({ email: email.toLowerCase() })
+        const user = await User.findOne({ 
+            where: {
+                email: email.toLowerCase()
+            }
+        })
 
         if (!user) {
             return res.status(404).json({
@@ -128,8 +132,15 @@ exports.verifyEmail = async (req, res) => {
             })
         }
 
+         if (new Date() > new Date(user.otpExpiry)) {
+      return res.status(400).json({
+        message: "OTP has expired"
+      });
+    }
+
         user.isVerified = true;
-        user.otp = null 
+        user.otp = null,
+        user.otpExpiry = null;
 
         await user.save()
 
