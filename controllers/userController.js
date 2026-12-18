@@ -1,7 +1,7 @@
 const {User} = require('../models');
 const bcrypt = require('bcrypt');
 const sendEmail = require('../utilis/email.js');
-// const cloudinary = require('../config/cloudinary.js');
+const cloudinary = require('../config/cloudinary.js');
 const {sendEmailTemplate}= require('../utilis/emailTemplate.js');
 const { resendOtpTemplate } = require('../utilis/emailTemplate.js');
 const otp_generator = require('otp-generator');

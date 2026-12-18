@@ -53,7 +53,7 @@ exports.addToCart = async (req, res) => {
      const cartItem = await CartItem.create(data);
 
      const response = {
-        productImage: product.productImage,
+        productImage: product.productImages,
         productName: product.productName,
         productPrice: product.price,
         quantity: cartItem.quantity

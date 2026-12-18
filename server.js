@@ -5,14 +5,14 @@ const PORT = process.env.PORT || 2007;
 const userRouter = require('./routes/userRouter.js');
 const cors = require("cors");
 const morgan = require('morgan');
-// const postRoutes = require('./routes/postRouter.js')
+
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(userRouter);
 app.use(morgan("dev"))
-// app.use(postRoutes);
+
 
 const databaseConnection = async () => {
    try {
@@ -26,5 +26,5 @@ const databaseConnection = async () => {
 databaseConnection();
 
 app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+    console.log(`Server is running on http://localhost:${PORT}`);
 });
