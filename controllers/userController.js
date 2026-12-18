@@ -3,6 +3,7 @@ const bcrypt = require('bcrypt');
 const sendEmail = require('../utilis/email.js');
 // const cloudinary = require('../config/cloudinary.js');
 const {sendEmailTemplate}= require('../utilis/emailTemplate.js');
+const { resendOtpTemplate } = require('../utilis/emailTemplate.js');
 const otp_generator = require('otp-generator');
 const jwt = require('jsonwebtoken')
 
@@ -232,7 +233,11 @@ exports.resetPassword = async (req, res) => {
 exports.resendOtp = async (req, res) => {
     try {
         const {email} = req.body;
-        const user = await userModel.findOne({email: email.toLowerCase()})
+        const user = await User.findOne({
+            where: {
+                email: email.toLowerCase()
+            }
+        });
         if (!user) {
             return res.status(404).json({
                 message: "User not found"
@@ -241,19 +246,25 @@ exports.resendOtp = async (req, res) => {
 
         const otp = otp_generator.generate(6, {  lowerCaseAlphabets: false, upperCaseAlphabets: false, specialChars: false });
 
-        const otpExpiresAt = new Date(Date.now() + 2 * 60 * 1000)
+        const otpExpiresAt = new Date(Date.now() + 5 * 60 * 1000)
 
         const emailContent = {
             subject: "OTP Resend",
             email,
             name: user.firstName,
-            htmlContent: this.resendOtpTemplate(user.firstName, otp, otpExpiresAt.toLocaleString())
+            htmlContent: resendOtpTemplate(user.firstName, otp, otpExpiresAt.toLocaleString())
         }
 
         user.otp = otp
         user.otpExpiresAt = otpExpiresAt
         await sendEmail(emailContent)
         await user.save()
+
+        await sendEmail({
+      email: user.email,
+      subject: "Your New OTP - McGankons",
+      html: emailContent
+    });
 
         res.status(200).json({
             message: "New OTP sent. please check your inbox"

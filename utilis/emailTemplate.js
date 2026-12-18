@@ -198,3 +198,70 @@ exports.sendEmailTemplate = (name, otp, otpExpiresAt)=>{
 </body>
 </html>`
 }
+
+
+
+exports.resendOtpTemplate = (name, otp) => {
+  return `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <title>Resend OTP</title>
+      </head>
+
+      <body style="
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        padding: 20px;
+      ">
+
+        <div style="
+          max-width: 500px;
+          margin: auto;
+          background-color: white;
+          padding: 30px;
+          border-radius: 10px;
+        ">
+
+          <h2 style="color: #333;">
+            Hello ${user.firstName},
+          </h2>
+
+          <p style="color: #555;">
+            You requested a new One-Time Password (OTP)
+            to verify your email address.
+          </p>
+
+          <h1 style="
+            color: #007bff;
+            letter-spacing: 8px;
+            text-align: center;
+          ">
+            ${otp}
+          </h1>
+
+          <p style="color: #555;">
+            Your OTP will expire in 5 minutes.
+          </p>
+
+          <p style="color: #555;">
+            Please do not share this code with anyone.
+          </p>
+
+          <p style="color: #555;">
+            If you did not request this code, please ignore
+            this email.
+          </p>
+
+          <hr>
+
+          <p style="color: #888; font-size: 12px;">
+            Thank you for choosing McGankons.
+          </p>
+
+        </div>
+
+      </body>
+    </html>
+  `;
+};

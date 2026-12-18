@@ -3,7 +3,6 @@ const User = require("../models");
 
 exports.authenticate = async (req, res, next) => {
     try {
-        // console.log('Request Object: ', req.headers.authorization)
         const auth = req.headers.authorization;
         if(!auth){
             return res.status(401).json({

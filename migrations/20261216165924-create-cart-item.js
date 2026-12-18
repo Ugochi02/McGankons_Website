@@ -12,7 +12,7 @@ module.exports = {
         type: Sequelize.UUID,
         allowNull: false,
         references: {
-          model: "Product",
+          model: "Products",
           key: 'id'
         },
         onDelete: 'CASCADE',
